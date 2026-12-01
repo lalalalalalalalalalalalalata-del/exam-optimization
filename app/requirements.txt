@@ -1,4 +1,1 @@
-streamlit
-numpy
-matplotlib
-pytest
+# Ядро этапа Д использует стандартную библиотеку Python 3.9+.
