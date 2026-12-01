@@ -65,17 +65,29 @@ def _unique_json_fields(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return fields
 
 
+def parse_problem_json(content: bytes, source: str = "загруженный файл") -> Problem:
+    """Прочитать входной JSON из файла или загрузки браузера."""
+    try:
+        data = json.loads(content.decode("utf-8-sig"), object_pairs_hook=_unique_json_fields)
+    except json.JSONDecodeError as error:
+        raise ValidationError(
+            f"Некорректный JSON ({source}), строка {error.lineno}, столбец {error.colno}."
+        ) from error
+    except UnicodeError as error:
+        raise ValidationError(f"Файл «{source}» должен быть в кодировке UTF-8.") from error
+    except ValidationError:
+        raise
+    except (ValueError, RecursionError) as error:
+        raise ValidationError(f"Структура или числовые значения JSON «{source}» слишком велики.") from error
+    return problem_from_dict(data)
+
+
 def load_problem(path: FilePath) -> Problem:
     try:
-        with Path(path).open(encoding="utf-8") as file:
-            data = json.load(file, object_pairs_hook=_unique_json_fields)
-    except json.JSONDecodeError as error:
-        raise ValidationError(f"Некорректный JSON ({path}), строка {error.lineno}, столбец {error.colno}.") from error
-    except UnicodeError as error:
-        raise ValidationError(f"Файл «{path}» должен быть в кодировке UTF-8.") from error
+        content = Path(path).read_bytes()
     except OSError as error:
         raise ValidationError(f"Не удалось прочитать файл «{path}».") from error
-    return problem_from_dict(data)
+    return parse_problem_json(content, str(path))
 
 
 def write_json(path: FilePath, value: object) -> None:

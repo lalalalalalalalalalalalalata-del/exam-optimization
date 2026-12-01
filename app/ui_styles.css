@@ -1,0 +1,301 @@
+.stApp {
+    background: #fff;
+    color: #192636;
+}
+
+.block-container {
+    max-width: 1280px;
+    padding: 2.45rem 2.8rem 3.5rem;
+}
+
+.planner-heading {
+    padding: 0.3rem 0 0.7rem;
+}
+
+.planner-heading .project-label {
+    color: #536477;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 0 0 0.65rem;
+}
+
+.planner-heading h1 {
+    color: #172433;
+    font-size: clamp(2rem, 3.35vw, 3.1rem);
+    letter-spacing: -0.037em;
+    line-height: 1.1;
+    margin: 0;
+    padding: 0;
+}
+
+.planner-heading .project-description {
+    color: #536477;
+    margin: 0.85rem 0 0;
+    max-width: 65ch;
+    font-size: 1.01rem;
+    line-height: 1.55;
+}
+
+.stApp [data-testid="stHeader"] {
+    background: transparent;
+    pointer-events: none;
+}
+
+.stApp [data-testid="stToolbar"] {
+    pointer-events: auto;
+}
+
+.stApp [data-testid="stVerticalBlockBorderWrapper"],
+.stApp [data-testid="stVerticalBlock"][border="true"] {
+    border-color: #e1e7ee;
+    border-radius: 0.85rem;
+}
+
+.stApp h3 {
+    font-size: 1.15rem;
+    letter-spacing: -0.012em;
+    color: #192636;
+}
+
+.stApp [data-testid="stCaptionContainer"] p {
+    color: #536477;
+}
+
+.st-key-section [role="radiogroup"] {
+    display: inline-flex;
+    width: fit-content;
+    gap: 0.18rem;
+    padding: 0.24rem;
+    border: 1px solid #e1e7ee;
+    background: #f3f5f8;
+    border-radius: 0.7rem;
+}
+
+.st-key-section [data-baseweb="radio"] {
+    margin: 0;
+    padding: 0.36rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 0.48rem;
+    font-weight: 600;
+}
+
+.st-key-section [data-baseweb="radio"] > div:first-child {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.st-key-section [data-baseweb="radio"]:has(input:checked) {
+    border-color: #e1e7ee;
+    background: #fff;
+    color: #203d56;
+}
+
+.st-key-section [data-baseweb="radio"]:has(input:focus-visible) {
+    outline: 2px solid #34536e;
+    outline-offset: -2px;
+}
+
+.stApp [data-baseweb="tab-list"] {
+    gap: 1.05rem;
+}
+
+.stApp [data-baseweb="tab"] {
+    font-weight: 600;
+}
+
+.column-label {
+    color: #536477;
+    font-size: 0.87rem;
+    font-weight: 650;
+}
+
+.input-summary {
+    margin: 0;
+    padding: 0.05rem 0;
+}
+
+.input-summary div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #e8edf2;
+}
+
+.input-summary div:last-child {
+    border-bottom: 0;
+}
+
+.input-summary dt {
+    color: #536477;
+}
+
+.input-summary dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+}
+
+.stApp .source-note {
+    margin: 0;
+    color: #536477;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.stApp .report-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] > :last-child > *,
+[data-testid="stFileUploaderDropzone"] button,
+[data-testid="stFileUploaderFileErrorMessage"] {
+    font-size: 0;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] > :last-child > :first-child::after {
+    content: "Перетащите файл сюда";
+    font-size: 0.875rem;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] > :last-child > :last-child::after {
+    content: "Формат JSON";
+    font-size: 0.82rem;
+}
+
+[data-testid="stFileUploaderDropzone"] button::after {
+    content: "Выбрать файл";
+    font-size: 0.875rem;
+}
+
+[data-testid="stFileUploaderFileErrorMessage"]::after {
+    content: "Выберите файл JSON допустимого размера.";
+    font-size: 0.82rem;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 0.8rem;
+    margin: 0.1rem 0 0.45rem;
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: space-between;
+    border: 1px solid #e1e7ee;
+    border-radius: 0.8rem;
+    padding: 0.9rem 1rem;
+    min-width: 0;
+}
+
+.metric-label {
+    color: #536477;
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+
+.metric-value {
+    color: #203d56;
+    font-size: clamp(1.35rem, 2.25vw, 1.9rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+}
+
+.report-scroll {
+    overflow: auto;
+    border: 1px solid #e5eaf0;
+    border-radius: 0.62rem;
+    max-height: 30rem;
+}
+
+.stApp table.report-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.91rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stApp table.report-table :is(th, td) {
+    border: 0;
+    padding: 0.68rem 0.82rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.stApp table.report-table th {
+    position: sticky;
+    top: 0;
+    background: #f3f5f8;
+    color: #374b5f;
+    font-weight: 650;
+    z-index: 1;
+}
+
+.stApp table.report-table tbody tr:not(:last-child) td {
+    border-bottom: 1px solid #e8edf2;
+}
+
+.stApp table.report-table tbody tr:nth-child(even) {
+    background: #fbfcfd;
+}
+
+@media (min-width: 921px) {
+    .stApp [class*="st-key-subject_row_"] [data-testid="stWidgetLabel"] {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+@media (max-width: 920px) {
+    .st-key-subject_headers {
+        display: none;
+    }
+
+    .st-key-input_layout > [data-testid="stHorizontalBlock"],
+    [class*="st-key-subject_row_"] > [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap;
+    }
+
+    .st-key-input_layout > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        flex: 1 1 100%;
+    }
+
+    [class*="st-key-subject_row_"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        flex: 1 1 45%;
+        min-width: 0;
+    }
+
+    .stApp [class*="st-key-subject_row_"] {
+        padding-block: 0.35rem 0.8rem;
+        border-bottom: 1px solid #e8edf2;
+    }
+}
+
+@media (max-width: 745px) {
+    .block-container {
+        padding: 2.25rem 1rem 2.5rem;
+    }
+
+    .heading-break {
+        display: none;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 0.55rem;
+    }
+}
