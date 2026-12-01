@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="title description">
+  <title id="title">Общий алгоритм работы системы</title>
+  <desc id="description">Два расчёта Беллмана по общим сценариям, проверка ограничений, вспомогательный расчёт Пиявского при доступной паре и вывод результатов.</desc>
+  <rect width="840" height="1188" fill="#fff"/>
+  <g id="connections" fill="none" stroke="#000" stroke-width="1.45" stroke-linejoin="round">
+    <polyline id="flow1" data-from="start" data-to="input" points="339,68 339,100"/>
+    <polyline id="flow2" data-from="input" data-to="checkInput" points="339,151 339,175"/>
+    <polyline id="flow3" data-from="checkInput" data-to="scenarios" points="339,239 339,267"/>
+    <polyline id="flow4" data-from="scenarios" data-to="bellmanAvg" points="339,318 339,343"/>
+    <polyline id="flow5" data-from="bellmanAvg" data-to="bellmanMin" points="339,396 339,420"/>
+    <polyline id="flow6" data-from="bellmanMin" data-to="checkPlans" points="339,473 339,496"/>
+    <polyline id="flow7" data-from="checkPlans" data-to="checkPair" points="339,560 339,588"/>
+    <polyline id="flow8" data-from="checkPair" data-to="slice" points="339,658 339,681"/>
+    <polyline id="flow9" data-from="slice" data-to="piyavsky" points="339,729 339,752"/>
+    <polyline id="flow10" data-from="piyavsky" data-to="compare" points="339,800 339,836"/>
+    <polyline id="flow11" data-from="compare" data-to="prepare" points="339,886 339,912"/>
+    <polyline id="flow12" data-from="prepare" data-to="output" points="339,968 339,993"/>
+    <polyline id="flow13" data-from="output" data-to="finish" points="339,1048 339,1072"/>
+    <polyline id="flow14" data-from="retryIn" data-to="input" points="87,125.5 138,125.5"/>
+    <polyline id="flow15" data-from="checkInput" data-to="messageInput" points="514,207 577,207"/>
+    <polyline id="flow16" data-from="messageInput" data-to="retryOut" points="685,233 685,246"/>
+    <polyline id="flow17" data-from="checkPlans" data-to="messagePlans" points="514,528 577,528"/>
+    <polyline id="flow18" data-from="messagePlans" data-to="abort" points="685,554 685,576"/>
+    <polyline id="flow19" data-from="checkPair" data-to="junction" points="514,623 685,623 685,818 339,818"/>
+  </g>
+  <g id="symbols" fill="#fff" stroke="#000" stroke-width="1.55" stroke-linejoin="round">
+    <g id="start" data-symbol="terminal"><rect x="244" y="30" width="190" height="38" rx="19"/></g>
+    <g id="input" data-symbol="data"><polygon points="152,100 554,100 526,151 124,151"/></g>
+    <g id="checkInput" data-symbol="decision"><polygon points="339,175 514,207 339,239 164,207"/></g>
+    <g id="messageInput" data-symbol="data"><polygon points="591,181 807,181 779,233 563,233"/></g>
+    <g id="retryIn" data-symbol="connector"><circle cx="74" cy="125.5" r="13"/></g>
+    <g id="retryOut" data-symbol="connector"><circle cx="685" cy="259" r="13"/></g>
+    <g id="scenarios" data-symbol="process"><rect x="123" y="267" width="432" height="51"/></g>
+    <g id="bellmanAvg" data-symbol="subroutine"><rect x="123" y="343" width="432" height="53"/><path d="M136 343 V396 M542 343 V396"/></g>
+    <g id="bellmanMin" data-symbol="subroutine"><rect x="123" y="420" width="432" height="53"/><path d="M136 420 V473 M542 420 V473"/></g>
+    <g id="checkPlans" data-symbol="decision"><polygon points="339,496 514,528 339,560 164,528"/></g>
+    <g id="messagePlans" data-symbol="data"><polygon points="591,502 807,502 779,554 563,554"/></g>
+    <g id="abort" data-symbol="terminal"><rect x="590" y="576" width="190" height="34" rx="17"/></g>
+    <g id="checkPair" data-symbol="decision"><polygon points="339,588 514,623 339,658 164,623"/></g>
+    <g id="slice" data-symbol="process"><rect x="123" y="681" width="432" height="48"/></g>
+    <g id="piyavsky" data-symbol="subroutine"><rect x="123" y="752" width="432" height="48"/><path d="M136 752 V800 M542 752 V800"/></g>
+    <g id="compare" data-symbol="process"><rect x="123" y="836" width="432" height="50"/></g>
+    <g id="prepare" data-symbol="process"><rect x="123" y="912" width="432" height="56"/></g>
+    <g id="output" data-symbol="data"><polygon points="136,993 570,993 542,1048 108,1048"/></g>
+    <g id="finish" data-symbol="terminal"><rect x="244" y="1072" width="190" height="38" rx="19"/></g>
+  </g>
+  <g id="arrowheads" fill="#000">
+    <polygon points="339,100 334.7,91.5 343.3,91.5"/>
+    <polygon points="339,175 334.7,166.5 343.3,166.5"/>
+    <polygon points="339,267 334.7,258.5 343.3,258.5"/>
+    <polygon points="339,343 334.7,334.5 343.3,334.5"/>
+    <polygon points="339,420 334.7,411.5 343.3,411.5"/>
+    <polygon points="339,496 334.7,487.5 343.3,487.5"/>
+    <polygon points="339,588 334.7,579.5 343.3,579.5"/>
+    <polygon points="339,681 334.7,672.5 343.3,672.5"/>
+    <polygon points="339,752 334.7,743.5 343.3,743.5"/>
+    <polygon points="339,836 334.7,827.5 343.3,827.5"/>
+    <polygon points="339,912 334.7,903.5 343.3,903.5"/>
+    <polygon points="339,993 334.7,984.5 343.3,984.5"/>
+    <polygon points="339,1072 334.7,1063.5 343.3,1063.5"/>
+    <polygon points="138,125.5 129.5,129.8 129.5,121.2"/>
+    <polygon points="577,207 568.5,211.3 568.5,202.7"/>
+    <polygon points="685,246 680.7,237.5 689.3,237.5"/>
+    <polygon points="577,528 568.5,532.3 568.5,523.7"/>
+    <polygon points="685,576 680.7,567.5 689.3,567.5"/>
+    <polygon points="339,818 347.5,813.7 347.5,822.3"/>
+  </g>
+  <g id="labels" fill="#000" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g id="startText">
+      <text x="339" y="54.78" font-size="17">Начало</text>
+    </g>
+    <g id="inputText">
+      <text x="339" y="120.74" font-size="17">Ввести исходные данные</text>
+      <text x="339" y="141.82" font-size="17">и параметры расчёта</text>
+    </g>
+    <g id="checkInputText">
+      <text x="339" y="212.78" font-size="17">Параметры корректны?</text>
+    </g>
+    <g id="messageInputText">
+      <text x="685" y="202.8" font-size="15">Вывести ошибки ввода</text>
+      <text x="685" y="221.4" font-size="15">и запросить исправление</text>
+    </g>
+    <g id="retryInText">
+      <text x="74" y="130.6" font-size="15">А</text>
+    </g>
+    <g id="retryOutText">
+      <text x="685" y="264.1" font-size="15">А</text>
+    </g>
+    <g id="scenariosText">
+      <text x="339" y="298.28" font-size="17">Сформировать общую таблицу сценариев</text>
+    </g>
+    <g id="bellmanAvgText">
+      <text x="339" y="364.74" font-size="17">Метод Беллмана</text>
+      <text x="339" y="385.82" font-size="17">Максимизация ожидаемого результата</text>
+    </g>
+    <g id="bellmanMinText">
+      <text x="339" y="441.74" font-size="17">Метод Беллмана</text>
+      <text x="339" y="462.82" font-size="17">Максимизация гарантированного результата</text>
+    </g>
+    <g id="checkPlansText">
+      <text x="339" y="523.52" font-size="16">Оба плана соблюдают</text>
+      <text x="339" y="543.36" font-size="16">ограничения?</text>
+    </g>
+    <g id="messagePlansText">
+      <text x="685" y="523.8" font-size="15">Вывести ошибку</text>
+      <text x="685" y="542.4" font-size="15">проверки расписания</text>
+    </g>
+    <g id="abortText">
+      <text x="685" y="598.44" font-size="16">Конец расчёта</text>
+    </g>
+    <g id="checkPairText">
+      <text x="339" y="618.52" font-size="16">Есть подходящая пара</text>
+      <text x="339" y="638.36" font-size="16">предметов с h &gt; 0?</text>
+    </g>
+    <g id="sliceText">
+      <text x="339" y="700.24" font-size="17">Зафиксировать остальные назначения</text>
+      <text x="339" y="721.32" font-size="17">и определить функцию, интервал и L</text>
+    </g>
+    <g id="piyavskyText">
+      <text x="339" y="771.24" font-size="17">Метод ломаных Пиявского</text>
+      <text x="339" y="792.32" font-size="17">Оценка дробного перераспределения</text>
+    </g>
+    <g id="compareText">
+      <text x="339" y="856.52" font-size="16">Вычислить оба критерия для каждого плана</text>
+      <text x="339" y="876.36" font-size="16">и сравнить результаты</text>
+    </g>
+    <g id="prepareText">
+      <text x="339" y="935.24" font-size="17">Сформировать расписания, графики</text>
+      <text x="339" y="956.32" font-size="17">и журнал расчёта</text>
+    </g>
+    <g id="outputText">
+      <text x="339" y="1015.74" font-size="17">Вывести расписания, оценки,</text>
+      <text x="339" y="1036.82" font-size="17">графики и журнал расчёта</text>
+    </g>
+    <g id="finishText">
+      <text x="339" y="1096.78" font-size="17">Конец</text>
+    </g>
+    <text x="364" y="255" font-size="14">Да</text>
+    <text x="535" y="199" font-size="14">Нет</text>
+    <text x="364" y="579" font-size="14">Да</text>
+    <text x="535" y="520" font-size="14">Нет</text>
+    <text x="364" y="674" font-size="14">Да</text>
+    <text x="535" y="615" font-size="14">Нет</text>
+  </g>
+</svg>
