@@ -1,0 +1,23 @@
+# Кэш Python и результаты сборки
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Виртуальные окружения
+.venv/
+venv/
+.env/
+env/
+ENV/
+
+# Служебные файлы macOS
+.DS_Store
+._*
+.AppleDouble
+
+# Локальные настройки VS Code
+.vscode/
+*.code-workspace
