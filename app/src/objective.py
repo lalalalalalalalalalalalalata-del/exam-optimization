@@ -1,6 +1,6 @@
 """Функция насыщения и оценка единого плана в общих сценариях."""
 
-from math import exp, fsum
+from math import exp, expm1, fsum
 from typing import Sequence
 
 from .models import Evaluation, Problem, Scenario, ScenarioResult, Subject
@@ -9,7 +9,9 @@ from .models import Evaluation, Problem, Scenario, ScenarioResult, Subject
 def exam_score(subject: Subject, hours: float, wellbeing: float, difficulty: float) -> float:
     """Значение R_is из этапа Б для допустимых параметров и T_i >= 0."""
     gap = 100.0 - subject.initial_knowledge
-    knowledge = 100.0 - gap * exp(-(subject.learning_rate * wellbeing) * hours)
+    # expm1 сохраняет малый прирост без вычитания почти равных чисел.
+    learned_fraction = -expm1(-(subject.learning_rate * wellbeing) * hours)
+    knowledge = subject.initial_knowledge + gap * learned_fraction
     return knowledge / difficulty
 
 

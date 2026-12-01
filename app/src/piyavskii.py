@@ -100,9 +100,13 @@ def maximize_piyavskii(
         return Sample(point, finite_number(function(point), f"Значение функции в точке {point:g}"))
 
     first = evaluate(left)
-    if left == right or lipschitz == 0:
+    if left == right:
         return PiyavskiiResult(left, first.value, first.value, 0.0, 0, True, "converged", (first,), ())
     last = evaluate(right)
+    if lipschitz == 0:
+        if first.value != last.value:
+            raise ValidationError("Константа Липшица слишком мала для вычисленных значений функции.")
+        return PiyavskiiResult(left, first.value, first.value, 0.0, 0, True, "converged", (first, last), ())
     best = first if first.value >= last.value else last
     intervals: list[tuple[float, float, _Interval]] = []
 
