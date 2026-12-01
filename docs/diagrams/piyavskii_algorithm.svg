@@ -1,123 +1,207 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 840 1188" role="img" aria-labelledby="title description">
   <title id="title">Алгоритм метода ломаных Пиявского</title>
-  <desc id="description">Оценка глобального максимума для фиксированной пары предметов. Ломаная строится из липшицевых верхних оценок, а поиск завершается по разности верхней границы и лучшего вычисленного значения.</desc>
+  <desc id="description">Алгоритм проверяет вырожденный интервал и нулевую константу Липшица. Для положительной константы проверяет зазор, затем лимит итераций и возможность деления интервала. Выход содержит точку, границы, зазор и статус.</desc>
   <rect width="840" height="1188" fill="#fff"/>
-  <g id="connections" fill="none" stroke="#000" stroke-width="1.45" stroke-linejoin="round">
-    <polyline id="flow1" data-from="start" data-to="input" points="315,91.78 315,121.53"/>
-    <polyline id="flow2" data-from="input" data-to="checkInputs" points="315,183.41 315,211.97"/>
-    <polyline id="flow3" data-from="checkInputs" data-to="isDegenerate" points="315,302.41 315,348.82"/>
-    <polyline id="flow4" data-from="isDegenerate" data-to="sampleEnds" points="315,439.26 315,471.39"/>
-    <polyline id="flow5" data-from="sampleEnds" data-to="envelope" points="315,527.32 315,557.07"/>
-    <polyline id="flow6" data-from="envelope" data-to="hasAccuracy" points="315,629.66 315,673.69"/>
-    <polyline id="flow7" data-from="hasAccuracy" data-to="pickPoint" points="315,764.13 315,796.26"/>
-    <polyline id="flow8" data-from="pickPoint" data-to="evaluate" points="315,856.95 315,885.51"/>
-    <polyline id="flow9" data-from="evaluate" data-to="update" points="315,943.82 315,979.52"/>
-    <polyline id="flow10" data-from="checkInputs" data-to="message" points="474,257.19 549,257.19"/>
-    <polyline id="flow11" data-from="message" data-to="abort" points="670,282.18 670,311.93"/>
-    <polyline id="flow12" data-from="isDegenerate" data-to="degenerate" points="474,394.04 539,394.04"/>
-    <polyline id="flow13" data-from="degenerate" data-to="output" points="670,430.93 670,793.88"/>
-    <polyline id="flow14" data-from="hasAccuracy" data-to="junction" points="474,718.91 670,718.91"/>
-    <polyline id="flow15" data-from="output" data-to="finish" points="670,870.04 670,905.74"/>
-    <polyline id="flow16" data-from="update" data-to="envelope" points="315,1044.97 315,1079.48 62,1079.48 62,593.37 110,593.36"/>
+  <g id="connections" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round">
+    <polyline id="flow1" data-from="start" data-to="input" points="241,55 241,70.5"/>
+    <polyline id="flow2" data-from="input" data-to="valid" points="241,123.5 241,138"/>
+    <polyline id="flow3" data-from="leftSample" data-to="zeroLength" points="241,265 241,289"/>
+    <polyline id="flow4" data-from="rightSample" data-to="zeroLipschitz" points="241,413 241,433"/>
+    <polyline id="flow5" data-from="initialize" data-to="accuracy" points="241,575 241,599"/>
+    <polyline id="flow6" data-from="choose" data-to="inside" points="241,814 241,834.5"/>
+    <polyline id="flow7" data-from="evaluate" data-to="refine" points="241,962.5 241,993"/>
+    <polyline id="flow8" data-from="errorIn" data-to="error" points="638,122 638,147"/>
+    <polyline id="flow9" data-from="error" data-to="abort" points="638,191 638,221"/>
+    <polyline id="flow10" data-from="exactIn" data-to="converged" points="638,578 638,608"/>
+    <polyline id="flow11" data-from="output" data-to="finish" points="638,1077.5 638,1109"/>
+    <polyline id="flow12" data-from="valid" data-to="leftSample" points="241,200 241,223"/>
+    <polyline id="flow13" data-from="valid" data-to="error" points="381,169 504,169"/>
+    <polyline id="flow14" data-from="zeroLength" data-to="rightSample" points="241,347 241,371"/>
+    <polyline id="flow15" data-from="zeroLength" data-to="exactValue" points="369,318 492,318"/>
+    <polyline id="flow16" data-from="exactValue" data-to="exactOut" points="784,318 799,318"/>
+    <polyline id="flow17" data-from="zeroLipschitz" data-to="initialize" points="241,491 241,515"/>
+    <polyline id="flow18" data-from="zeroLipschitz" data-to="equalEnds" points="369,462 516.5,462"/>
+    <polyline id="flow19" data-from="equalEnds" data-to="exactValue" points="638,429.5 638,349"/>
+    <polyline id="flow20" data-from="equalEnds" data-to="errorOut" points="759.5,462 799,462"/>
+    <polyline id="flow21" data-from="accuracy" data-to="converged" points="374,630 491,630"/>
+    <polyline id="flow22" data-from="accuracy" data-to="iterationLimit" points="241,661 241,679"/>
+    <polyline id="flow23" data-from="iterationLimit" data-to="iterationStop" points="374,710 491,710"/>
+    <polyline id="flow24" data-from="iterationLimit" data-to="choose" points="241,741 241,758"/>
+    <polyline id="flow25" data-from="inside" data-to="evaluate" points="241,899.5 241,919.5"/>
+    <polyline id="flow26" data-from="inside" data-to="precisionStop" points="377,867 491,867"/>
+    <polyline id="flow27" data-from="refine" data-to="accuracy" points="241,1055 241,1104 38,1104 38,630 108,630"/>
+    <polyline id="flow28" data-from="converged" points="785,630 816,630 816,710 816,867"/>
+    <polyline id="flow29" data-from="iterationStop" points="785,710 816,710"/>
+    <polyline id="flow30" data-from="precisionStop" data-to="output" points="785,867 816,867 816,1045 794.5,1045"/>
   </g>
-  <g id="symbols" fill="#fff" stroke="#000" stroke-width="1.55" stroke-linejoin="round">
-    <g id="start" data-symbol="terminal"><rect x="222" y="51.32" width="186" height="40.46" rx="20.23"/></g>
-    <g id="input" data-symbol="data"><polygon points="138,121.53 520,121.53 492,183.41 110,183.41"/></g>
-    <g id="checkInputs" data-symbol="decision"><polygon points="315,211.97 474,257.19 315,302.41 156,257.19"/></g>
-    <g id="message" data-symbol="data"><polygon points="563,232.2 805,232.2 777,282.18 535,282.18"/></g>
-    <g id="abort" data-symbol="terminal"><rect x="580" y="311.93" width="180" height="38.08" rx="19.04"/></g>
-    <g id="isDegenerate" data-symbol="decision"><polygon points="315,348.82 474,394.04 315,439.26 156,394.04"/></g>
-    <g id="degenerate" data-symbol="process"><rect x="539" y="357.15" width="262" height="73.78"/></g>
-    <g id="sampleEnds" data-symbol="process"><rect x="110" y="471.39" width="410" height="55.93"/></g>
-    <g id="envelope" data-symbol="process"><rect x="110" y="557.07" width="410" height="72.59"/></g>
-    <g id="hasAccuracy" data-symbol="decision"><polygon points="315,673.69 474,718.91 315,764.13 156,718.91"/></g>
-    <g id="pickPoint" data-symbol="process"><rect x="110" y="796.26" width="410" height="60.69"/></g>
-    <g id="evaluate" data-symbol="process"><rect x="110" y="885.51" width="410" height="58.31"/></g>
-    <g id="update" data-symbol="process"><rect x="110" y="979.52" width="410" height="65.45"/></g>
-    <g id="output" data-symbol="data"><polygon points="552,793.88 816,793.88 788,870.04 524,870.04"/></g>
-    <g id="finish" data-symbol="terminal"><rect x="580" y="905.74" width="180" height="40.46" rx="20.23"/></g>
+  <g id="symbols" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round">
+    <g id="start" data-symbol="terminal"><rect x="152" y="21" width="178" height="34" rx="17"/></g>
+    <g id="input" data-symbol="data"><polygon points="76,70.5 428,70.5 406,123.5 54,123.5"/></g>
+    <g id="valid" data-symbol="decision"><polygon points="241,138 381,169 241,200 101,169"/></g>
+    <g id="leftSample" data-symbol="process"><rect x="72" y="223" width="338" height="42"/></g>
+    <g id="zeroLength" data-symbol="decision"><polygon points="241,289 369,318 241,347 113,318"/></g>
+    <g id="rightSample" data-symbol="process"><rect x="72" y="371" width="338" height="42"/></g>
+    <g id="zeroLipschitz" data-symbol="decision"><polygon points="241,433 369,462 241,491 113,462"/></g>
+    <g id="initialize" data-symbol="process"><rect x="72" y="515" width="338" height="60"/></g>
+    <g id="accuracy" data-symbol="decision"><polygon points="241,599 374,630 241,661 108,630"/></g>
+    <g id="iterationLimit" data-symbol="decision"><polygon points="241,679 374,710 241,741 108,710"/></g>
+    <g id="choose" data-symbol="process"><rect x="72" y="758" width="338" height="56"/></g>
+    <g id="inside" data-symbol="decision"><polygon points="241,834.5 377,867 241,899.5 105,867"/></g>
+    <g id="evaluate" data-symbol="process"><rect x="72" y="919.5" width="338" height="43"/></g>
+    <g id="refine" data-symbol="process"><rect x="72" y="993" width="338" height="62"/></g>
+    <g id="errorIn" data-symbol="connector"><circle cx="638" cy="109" r="13"/></g>
+    <g id="error" data-symbol="data"><polygon points="515,147 783,147 761,191 493,191"/></g>
+    <g id="abort" data-symbol="terminal"><rect x="553" y="221" width="170" height="34" rx="17"/></g>
+    <g id="exactValue" data-symbol="process"><rect x="492" y="287" width="292" height="62"/></g>
+    <g id="exactOut" data-symbol="connector"><circle cx="812" cy="318" r="13"/></g>
+    <g id="equalEnds" data-symbol="decision"><polygon points="638,429.5 759.5,462 638,494.5 516.5,462"/></g>
+    <g id="errorOut" data-symbol="connector"><circle cx="812" cy="462" r="13"/></g>
+    <g id="exactIn" data-symbol="connector"><circle cx="638" cy="565" r="13"/></g>
+    <g id="converged" data-symbol="process"><rect x="491" y="608" width="294" height="44"/></g>
+    <g id="iterationStop" data-symbol="process"><rect x="491" y="681.5" width="294" height="57"/></g>
+    <g id="precisionStop" data-symbol="process"><rect x="491" y="838.5" width="294" height="57"/></g>
+    <g id="output" data-symbol="data"><polygon points="492.5,1012.5 805.5,1012.5 783.5,1077.5 470.5,1077.5"/></g>
+    <g id="finish" data-symbol="terminal"><rect x="553" y="1109" width="170" height="34" rx="17"/></g>
   </g>
   <g id="arrowheads" fill="#000">
-    <polygon points="315,121.53 310.7,113.03 319.3,113.03"/>
-    <polygon points="315,211.97 310.7,203.47 319.3,203.47"/>
-    <polygon points="315,348.82 310.7,340.32 319.3,340.32"/>
-    <polygon points="315,471.39 310.7,462.89 319.3,462.89"/>
-    <polygon points="315,557.07 310.7,548.57 319.3,548.57"/>
-    <polygon points="315,673.69 310.7,665.19 319.3,665.19"/>
-    <polygon points="315,796.26 310.7,787.76 319.3,787.76"/>
-    <polygon points="315,885.51 310.7,877.01 319.3,877.01"/>
-    <polygon points="315,979.52 310.7,971.02 319.3,971.02"/>
-    <polygon points="549,257.19 540.5,261.49 540.5,252.89"/>
-    <polygon points="670,311.93 665.7,303.43 674.3,303.43"/>
-    <polygon points="539,394.04 530.5,398.34 530.5,389.74"/>
-    <polygon points="670,793.88 665.7,785.38 674.3,785.38"/>
-    <polygon points="670,718.91 661.5,723.21 661.5,714.61"/>
-    <polygon points="670,905.74 665.7,897.24 674.3,897.24"/>
-    <polygon points="110,593.36 101.5,597.66 101.5,589.06"/>
+    <polygon points="241,70.5 237.1,62.5 244.9,62.5"/>
+    <polygon points="241,138 237.1,130 244.9,130"/>
+    <polygon points="241,289 237.1,281 244.9,281"/>
+    <polygon points="241,433 237.1,425 244.9,425"/>
+    <polygon points="241,599 237.1,591 244.9,591"/>
+    <polygon points="241,834.5 237.1,826.5 244.9,826.5"/>
+    <polygon points="241,993 237.1,985 244.9,985"/>
+    <polygon points="638,147 634.1,139 641.9,139"/>
+    <polygon points="638,221 634.1,213 641.9,213"/>
+    <polygon points="638,608 634.1,600 641.9,600"/>
+    <polygon points="638,1109 634.1,1101 641.9,1101"/>
+    <polygon points="241,223 237.1,215 244.9,215"/>
+    <polygon points="504,169 496,172.9 496,165.1"/>
+    <polygon points="241,371 237.1,363 244.9,363"/>
+    <polygon points="492,318 484,321.9 484,314.1"/>
+    <polygon points="799,318 791,321.9 791,314.1"/>
+    <polygon points="241,515 237.1,507 244.9,507"/>
+    <polygon points="516.5,462 508.5,465.9 508.5,458.1"/>
+    <polygon points="638,349 641.9,357 634.1,357"/>
+    <polygon points="799,462 791,465.9 791,458.1"/>
+    <polygon points="491,630 483,633.9 483,626.1"/>
+    <polygon points="241,679 237.1,671 244.9,671"/>
+    <polygon points="491,710 483,713.9 483,706.1"/>
+    <polygon points="241,758 237.1,750 244.9,750"/>
+    <polygon points="241,919.5 237.1,911.5 244.9,911.5"/>
+    <polygon points="491,867 483,870.9 483,863.1"/>
+    <polygon points="108,630 100,633.9 100,626.1"/>
+    <polygon points="794.5,1045 802.5,1041.1 802.5,1048.9"/>
+    <circle cx="816" cy="710" r="2.3"/>
+    <circle cx="816" cy="867" r="2.3"/>
   </g>
-  <g id="labels" fill="#000" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+  <g id="labels" fill="#000" font-family="Arial, DejaVu Sans, sans-serif" text-anchor="middle">
     <g id="startText">
-      <text x="315" y="77.33" font-size="17">Начало</text>
+      <text x="241" y="43.44" font-size="16">Начало</text>
     </g>
     <g id="inputText">
-      <text x="315" y="147.71" font-size="17">Ввести F, интервал [0, h],</text>
-      <text x="315" y="168.79" font-size="17">константу L и точность ε</text>
+      <text x="241" y="92.68" font-size="16">Ввести F, интервал [0, h], константу L,</text>
+      <text x="241" y="112.20" font-size="16">точность ε и лимит итераций K.</text>
     </g>
-    <g id="checkInputsText">
-      <text x="315" y="252.43" font-size="17">Входные данные</text>
-      <text x="315" y="273.51" font-size="17">корректны?</text>
+    <g id="validText">
+      <text x="241" y="174.10" font-size="15">Входные данные корректны?</text>
     </g>
-    <g id="messageText">
-      <text x="670" y="262.63" font-size="16">Вывести ошибку ввода</text>
+    <g id="leftSampleText">
+      <text x="241" y="249.44" font-size="16">Вычислить конечное F(0).</text>
     </g>
-    <g id="abortText">
-      <text x="670" y="336.41" font-size="16">Конец</text>
+    <g id="zeroLengthText">
+      <text x="241" y="323.44" font-size="16">h = 0?</text>
     </g>
-    <g id="isDegenerateText">
-      <text x="315" y="400.16" font-size="18">h = 0 или L = 0?</text>
+    <g id="rightSampleText">
+      <text x="241" y="397.44" font-size="16">Вычислить конечное F(h).</text>
     </g>
-    <g id="degenerateText">
-      <text x="670" y="379.64" font-size="16">Вычислить F(0)</text>
-      <text x="670" y="399.48" font-size="16">Принять точку 0 и зазор 0</text>
-      <text x="670" y="419.32" font-size="16">Обе границы равны F(0)</text>
+    <g id="zeroLipschitzText">
+      <text x="241" y="467.44" font-size="16">L = 0?</text>
     </g>
-    <g id="sampleEndsText">
-      <text x="315" y="494.59" font-size="17">Вычислить F(0) и F(h)</text>
-      <text x="315" y="515.67" font-size="17">Сохранить точки и лучшее значение</text>
+    <g id="initializeText">
+      <text x="241" y="531.80" font-size="15">Построить начальную ломаную.</text>
+      <text x="241" y="550.10" font-size="15">Найти верхнюю границу, лучшее</text>
+      <text x="241" y="568.40" font-size="15">значение и зазор g. Задать k = 0.</text>
     </g>
-    <g id="envelopeText">
-      <text x="315" y="578.06" font-size="17">Построить верхнюю ломаную U</text>
-      <text x="315" y="599.14" font-size="17">Найти её максимум и лучшее</text>
-      <text x="315" y="620.22" font-size="17">вычисленное значение F</text>
+    <g id="accuracyText">
+      <text x="241" y="635.44" font-size="16">g ≤ ε?</text>
     </g>
-    <g id="hasAccuracyText">
-      <text x="315" y="714.43" font-size="16">Зазор между верхней</text>
-      <text x="315" y="734.27" font-size="16">и нижней границами ≤ ε?</text>
+    <g id="iterationLimitText">
+      <text x="241" y="715.44" font-size="16">k ≥ K?</text>
     </g>
-    <g id="pickPointText">
-      <text x="315" y="821.85" font-size="17">Выбрать точку максимума ломаной</text>
-      <text x="315" y="842.93" font-size="17">При равенстве выбрать левый интервал</text>
+    <g id="chooseText">
+      <text x="241" y="773.68" font-size="14">Выбрать точку z максимума оценки</text>
+      <text x="241" y="790.76" font-size="14">на отрезке [a, b]. При равных оценках</text>
+      <text x="241" y="807.84" font-size="14">выбрать левый отрезок.</text>
+    </g>
+    <g id="insideText">
+      <text x="241" y="872.44" font-size="16">a &lt; z &lt; b?</text>
     </g>
     <g id="evaluateText">
-      <text x="315" y="909.9" font-size="17">Вычислить F в выбранной точке</text>
-      <text x="315" y="930.99" font-size="17">и добавить точку к выборке</text>
+      <text x="241" y="946.44" font-size="16">Вычислить конечное F(z).</text>
     </g>
-    <g id="updateText">
-      <text x="315" y="1007.49" font-size="17">Разделить выбранный интервал</text>
-      <text x="315" y="1028.57" font-size="17">и обновить оценки и лучшее значение</text>
+    <g id="refineText">
+      <text x="241" y="1010.80" font-size="15">Разделить отрезок, обновить оценки,</text>
+      <text x="241" y="1029.10" font-size="15">лучшую точку и зазор g.</text>
+      <text x="241" y="1047.40" font-size="15">Записать шаг и увеличить k.</text>
+    </g>
+    <g id="errorInText">
+      <text x="638" y="113.76" font-size="14">О</text>
+    </g>
+    <g id="errorText">
+      <text x="638" y="164.68" font-size="16">Сообщить об ошибке ввода</text>
+      <text x="638" y="184.20" font-size="16">или проверки константы L.</text>
+    </g>
+    <g id="abortText">
+      <text x="638" y="243.44" font-size="16">Конец</text>
+    </g>
+    <g id="exactValueText">
+      <text x="638" y="313.68" font-size="16">Принять z = 0, k = 0 и g = 0.</text>
+      <text x="638" y="333.20" font-size="16">Обе границы равны F(0).</text>
+    </g>
+    <g id="exactOutText">
+      <text x="812" y="322.76" font-size="14">А</text>
+    </g>
+    <g id="equalEndsText">
+      <text x="638" y="467.44" font-size="16">F(0) = F(h)?</text>
+    </g>
+    <g id="errorOutText">
+      <text x="812" y="466.76" font-size="14">О</text>
+    </g>
+    <g id="exactInText">
+      <text x="638" y="569.76" font-size="14">А</text>
+    </g>
+    <g id="convergedText">
+      <text x="638" y="635.44" font-size="16">Заданная точность достигнута.</text>
+    </g>
+    <g id="iterationStopText">
+      <text x="638" y="705.68" font-size="16">Лимит итераций.</text>
+      <text x="638" y="725.20" font-size="16">Точность не достигнута.</text>
+    </g>
+    <g id="precisionStopText">
+      <text x="638" y="862.68" font-size="16">Предел машинной точности.</text>
+      <text x="638" y="882.20" font-size="16">Точность не достигнута.</text>
     </g>
     <g id="outputText">
-      <text x="670" y="827.48" font-size="16">Вывести точку, балл,</text>
-      <text x="670" y="847.32" font-size="16">верхнюю границу и зазор</text>
+      <text x="638" y="1040.95" font-size="15">Вывести лучшую точку, её значение,</text>
+      <text x="638" y="1059.25" font-size="15">верхнюю границу, зазор и статус.</text>
     </g>
     <g id="finishText">
-      <text x="670" y="931.41" font-size="16">Конец</text>
+      <text x="638" y="1131.44" font-size="16">Конец</text>
     </g>
-    <text x="339" y="327.4" font-size="14">Да</text>
-    <text x="503" y="247.67" font-size="14">Нет</text>
-    <text x="339" y="459.49" font-size="14">Нет</text>
-    <text x="503" y="383.33" font-size="14">Да</text>
-    <text x="339" y="786.74" font-size="14">Нет</text>
-    <text x="508" y="709.39" font-size="14">Да</text>
+    <text x="266" y="213" font-size="14">Да</text>
+    <text x="424" y="159" font-size="14">Нет</text>
+    <text x="266" y="361" font-size="14">Нет</text>
+    <text x="421" y="308" font-size="14">Да</text>
+    <text x="266" y="503" font-size="14">Нет</text>
+    <text x="430" y="452" font-size="14">Да</text>
+    <text x="662" y="390" font-size="14">Да</text>
+    <text x="783" y="452" font-size="14">Нет</text>
+    <text x="430" y="620" font-size="14">Да</text>
+    <text x="266" y="676" font-size="14">Нет</text>
+    <text x="430" y="700" font-size="14">Да</text>
+    <text x="266" y="751" font-size="14">Нет</text>
+    <text x="266" y="913" font-size="14">Да</text>
+    <text x="430" y="857" font-size="14">Нет</text>
   </g>
 </svg>
